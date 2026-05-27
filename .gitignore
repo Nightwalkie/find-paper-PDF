@@ -14,3 +14,6 @@ pdfs/
 # OS cruft
 .DS_Store
 Thumbs.db
+
+# R history
+.Rhistory
