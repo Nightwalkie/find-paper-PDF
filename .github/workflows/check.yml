@@ -1,0 +1,49 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: test (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.8", "3.10", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Smoke — pubmed_search.py help exits 0
+        run: python skills/find-paper-PDF/scripts/pubmed_search.py --help > /dev/null
+
+      - name: Smoke — paper_fetch.py schema parses as JSON
+        run: |
+          python skills/find-paper-PDF/scripts/paper_fetch.py schema | python -c "import json,sys; d=json.load(sys.stdin); assert d['ok'] is True, d; print('schema ok, cli', d['data']['cli_version'])"
+
+      - name: Smoke — paper_fetch.py help exits 0
+        run: python skills/find-paper-PDF/scripts/paper_fetch.py --help > /dev/null
+
+      - name: Smoke — paper_fetch.py validation error exits 3
+        shell: bash
+        run: |
+          set +e
+          out=$(python skills/find-paper-PDF/scripts/paper_fetch.py --format json)
+          rc=$?
+          set -e
+          if [ "$rc" != "3" ]; then
+            echo "expected exit 3 for missing args, got $rc"
+            echo "stdout: $out"
+            exit 1
+          fi
+          echo "$out" | python -c "import json,sys; e=json.loads(sys.stdin.read()); assert e['ok'] is False; assert e['error']['code'] == 'validation_error'; print('validation envelope ok')"

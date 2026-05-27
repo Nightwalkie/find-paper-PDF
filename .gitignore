@@ -1,0 +1,16 @@
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Local Claude Code workspace (per-user settings, transcripts, etc.)
+.claude/
+
+# Download output (created on use)
+output/
+pdfs/
+
+# OS cruft
+.DS_Store
+Thumbs.db
