@@ -80,6 +80,21 @@ A bundled 7-source fallback engine that resolves DOIs to PDFs:
 | Publisher direct | Institutional access (opt-in) |
 | Sci-Hub mirrors | All disciplines (last resort) |
 
+## Known limitations
+
+PDF download success varies by publisher:
+
+| Publisher / Source | Reliability |
+|--------------------|-------------|
+| Europe PMC | **Reliable** — stable repository, no anti-bot challenges |
+| Frontiers | **Reliable** — fully open access, direct PDF links |
+| bioRxiv / medRxiv | Usually works — preprint API with direct download |
+| arXiv | Usually works — direct PDF links |
+| Unpaywall / Semantic Scholar | Varies — depends on whether an open-access copy exists |
+| Elsevier, Springer, Nature, Wiley, other paywalled publishers | **Coin flip** — often blocked by paywalls, Cloudflare challenges, or anti-bot systems |
+
+If a paper is behind a paywall with no open-access copy, the skill will report it as failed with a clickable DOI link so you can access it through your institution or browser.
+
 ## Environment variables
 
 | Variable | Purpose |
